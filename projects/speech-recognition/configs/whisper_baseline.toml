@@ -1,0 +1,15 @@
+# Optional real-model baseline. Requires: uv sync --extra whisper, a licensed speech dataset,
+# and an explicit model download (--allow-download) or a pre-populated --model-dir.
+[asr]
+backend = "whisper"           # faster-whisper (CTranslate2), CPU int8 by default
+size = "small"
+compute_type = "int8"
+device = "cpu"                # "cuda" with compute_type="float16" on GPU profile
+beam_size = 5
+temperature = 0.0
+condition_on_previous_text = false
+
+[eval]
+split = "test"
+seed = 0
+n_boot = 300

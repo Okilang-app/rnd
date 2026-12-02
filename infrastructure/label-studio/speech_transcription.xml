@@ -1,0 +1,24 @@
+<!-- Verbatim transcription with segment-level language labels.
+     Transcribe what was SAID (not the prompt). Tags: [hes] [noise] [unclear] [laugh];
+     partial words end with '-'. Keep Kazakh letters (ә ғ қ ң ө ұ ү һ і) exactly. -->
+<View>
+  <Header value="Recording $recording_id · language hint: $language_hint"/>
+  <Text name="prompt" value="Prompt shown to speaker (may differ from speech!): $prompt_text"/>
+  <Labels name="language" toName="audio">
+    <Label value="kk" background="#1f77b4"/>
+    <Label value="en" background="#ff7f0e"/>
+    <Label value="ru" background="#2ca02c"/>
+    <Label value="kk-ru" background="#9467bd"/>
+  </Labels>
+  <Audio name="audio" value="$audio"/>
+  <TextArea name="transcription" toName="audio" perRegion="true" editable="true"
+            rows="2" maxSubmissions="1" placeholder="Verbatim transcript of this segment"/>
+  <Choices name="quality" toName="audio" perRegion="true" choice="multiple">
+    <Choice value="overlap_speech"/>
+    <Choice value="clipping"/>
+    <Choice value="low_volume"/>
+    <Choice value="background_noise"/>
+    <Choice value="truncated"/>
+    <Choice value="unintelligible"/>
+  </Choices>
+</View>

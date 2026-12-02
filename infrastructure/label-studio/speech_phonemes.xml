@@ -1,0 +1,17 @@
+<!-- EXPERIMENTAL phoneme-level pronunciation labeling. Requires trained linguistic
+     reviewers and a versioned lexicon. Pronunciation (how) is separate from transcription (what). -->
+<View>
+  <Header value="Segment $segment_id · lexicon $lexicon_version"/>
+  <Text name="expected" value="Expected phonemes: $expected_phonemes"/>
+  <Audio name="audio" value="$audio"/>
+  <Labels name="phone_error" toName="audio">
+    <Label value="substitution" background="#d62728"/>
+    <Label value="deletion" background="#8c564b"/>
+    <Label value="insertion" background="#e377c2"/>
+    <Label value="acceptable_variant" background="#2ca02c"/>
+    <Label value="uncertain" background="#7f7f7f"/>
+  </Labels>
+  <TextArea name="observed" toName="audio" perRegion="true" rows="1"
+            placeholder="Observed phoneme(s), IPA"/>
+  <TextArea name="evidence" toName="audio" perRegion="true" rows="1" placeholder="Evidence"/>
+</View>

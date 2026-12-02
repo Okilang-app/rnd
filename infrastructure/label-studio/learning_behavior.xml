@@ -1,0 +1,49 @@
+<!-- Learning behavior interaction annotation (taxonomy lb-taxonomy-1.0.0).
+     Pre-annotations under "behavior" come from deterministic rules (predictions),
+     NOT gold labels. Annotators must confirm or correct them independently. -->
+<View>
+  <Header value="Interaction $interaction_id (exercise $exercise_id, skills: $skill_ids)"/>
+  <Text name="prompt" value="$prompt"/>
+  <Text name="expected" value="Expected: $expected_answer"/>
+  <Text name="response" value="Learner response: $response"/>
+  <Text name="meta" value="Logged correctness=$correctness · attempt=$attempt_index · hints=$hint_count"/>
+
+  <Header value="Observable behavior (single)"/>
+  <Choices name="behavior" toName="response" choice="single" required="false">
+    <Choice value="independent_correct"/>
+    <Choice value="hint_assisted"/>
+    <Choice value="repeated_attempt"/>
+    <Choice value="skipped"/>
+    <Choice value="incomplete"/>
+  </Choices>
+
+  <Header value="Error categories (multiple allowed)"/>
+  <Choices name="errors" toName="response" choice="multiple">
+    <Choice value="lexical_selection"/>
+    <Choice value="morphology"/>
+    <Choice value="syntax"/>
+    <Choice value="spelling"/>
+    <Choice value="comprehension"/>
+    <Choice value="other"/>
+    <Choice value="unknown"/>
+  </Choices>
+
+  <Header value="Skills involved (multiple allowed)"/>
+  <Choices name="skills" toName="response" choice="multiple">
+    <Choice value="vocabulary"/>
+    <Choice value="grammar"/>
+    <Choice value="listening"/>
+    <Choice value="reading"/>
+    <Choice value="speaking"/>
+  </Choices>
+
+  <Header value="Evidence (quote the observable part of the response)"/>
+  <TextArea name="evidence" toName="response" rows="2" maxSubmissions="1"/>
+
+  <Header value="Certainty"/>
+  <Choices name="uncertainty" toName="response" choice="single" required="true">
+    <Choice value="confident"/>
+    <Choice value="uncertain"/>
+    <Choice value="insufficient_evidence"/>
+  </Choices>
+</View>

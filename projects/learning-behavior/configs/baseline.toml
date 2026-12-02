@@ -1,0 +1,17 @@
+# Reference configuration for the baseline experiment (mirrors CLI defaults).
+[generate]
+learners = 120
+events_per_learner = 100
+seed = 7
+
+[dataset]
+version = "lb-synthetic-v1"
+split_seed = 0          # learner-disjoint 70/15/15 + chronological 80/20 for returning learners
+
+[train]
+models = ["global_frequency", "skill_frequency", "logistic_regression", "bkt"]
+seed = 0
+n_boot = 300            # learner-level bootstrap resamples
+
+[train.optional]
+dkt = { enabled = false, hidden = 32, epochs = 5, device = "cpu" }  # uv sync --extra dkt

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Data, models, outputs (tracked with DVC, never Git)
+projects/*/data/raw/
+projects/*/data/interim/
+projects/*/data/processed/
+projects/*/data/quarantine/
+projects/*/data/fixtures_generated/
+projects/*/experiments/runs/
+projects/*/experiments/outputs/
+**/models_cache/
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+*.wav
+*.flac
+*.mp3
+*.parquet
+mlruns/
+outputs/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+.ipynb_checkpoints/
